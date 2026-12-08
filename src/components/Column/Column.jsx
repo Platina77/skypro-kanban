@@ -1,16 +1,30 @@
+import { dataCards } from "../../data.js";
 import Card from "../Card/Card.jsx";
 
-function Column() {
+function Column({ status }) {
   return (
     <div className="main__column column">
       <div className="column__title">
-        <p>Без статуса</p>
+        <p>{status}</p>
       </div>
       <div className="cards">
+        {dataCards.map((card) => {
+          if (card.status === status) {
+            return (
+              <Card
+                key={card.id}
+                topic={card.topic}
+                title={card.title}
+                date={card.date}
+              />
+            );
+          }
+          return null;
+        })}
+        {/* <Card />
         <Card />
         <Card />
-        <Card />
-        <Card />
+        <Card /> */}
         {/* <div className="cards__item">
           <div className="cards__card card">
             <div className="card__group">
