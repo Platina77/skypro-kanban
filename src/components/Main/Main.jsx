@@ -6,11 +6,11 @@ function Main() {
       <div className="container">
         <div className="main__block">
           <div className="main__content">
-            <Column />
-            <Column />
-            <Column />
-            <Column />
-            <Column />
+            <Column status="Без статуса" />
+            <Column status="Нужно сделать" />
+            <Column status="В работе" />
+            <Column status="Тестирование" />
+            <Column status="Готово" />
             {/* <div className="main__column column">
               <div className="column__title">
                 <p>Без статуса</p>

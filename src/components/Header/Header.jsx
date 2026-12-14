@@ -1,6 +1,8 @@
+import { useState } from "react";
 import PopUser from "../popups/PopUser/PopUser.jsx";
 
 function Header() {
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <header className="header">
       <div className="container">
@@ -19,10 +21,18 @@ function Header() {
             <button className="header__btn-main-new _hover01" id="btnMainNew">
               <a href="#popNewCard">Создать новую задачу</a>
             </button>
-            <a href="#user-set-target" className="header__user _hover02">
+            <a
+              href="#user-set-target"
+              className="header__user _hover02"
+              onClick={() => setIsOpen(!isOpen)}
+            >
               Ivan Ivanov
             </a>
-            <PopUser />
+            <PopUser
+              name="Ivan Ivanov"
+              email="ivan.ivanov@gmail.com"
+              isOpen={isOpen}
+            />
           </nav>
         </div>
       </div>
