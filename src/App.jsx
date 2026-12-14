@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import "./App.css";
 import Header from "./components/Header/Header.jsx";
 import Main from "./components/Main/Main.jsx";
@@ -5,10 +6,16 @@ import PopBrowse from "./components/popups/PopBrowse/PopBrowse.jsx";
 import PopNewCard from "./components/popups/PopNewCard/PopNewCard.jsx";
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 3000);
+  }, []);
   return (
     <div className="wrapper">
       {/* <!-- pop-up start--> */}
-
       <div className="pop-exit" id="popExit">
         <div className="pop-exit__container">
           <div className="pop-exit__block">
@@ -28,15 +35,11 @@ function App() {
           </div>
         </div>
       </div>
-
       <PopNewCard />
-
       <PopBrowse />
       {/* <!-- pop-up end--> */}
-
       <Header />
-
-      <Main />
+      {isLoading ? <p className="loading">Данные загружаются...</p> : <Main />}
     </div>
   );
 }
